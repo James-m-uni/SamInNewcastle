@@ -2,7 +2,18 @@
 let hour = 0;
 let minute = 0;
 let second = 0;
+let longDate;
 
+let dayOfWeek = "";
+let dateNum = 0;
+let month = "";
+let year = "";
+
+let days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+let stPrefix = [1, 21, 31];
+let ndPrefix = [2, 22];
+let rdPrefix = [3, 23];
 
 const settings = {
     secondsEnabled : true,
@@ -58,6 +69,7 @@ function displayTime() {
     }
 
     document.getElementById("timeContainer").textContent = completedString;
+    document.getElementById("dateContainer").textContent = longDate;
 }
 
 function changeTime() {
@@ -71,6 +83,30 @@ function changeTime() {
         minute = date.getMinutes();
         second = date.getSeconds();
     }
+
+    /*get date*/
+    dayOfWeek = days[date.getDay()];
+    dateNum = date.getDate();
+    month = months[date.getMonth()];
+    year = date.getFullYear();
+
+    longDate = "";
+
+    longDate += dayOfWeek + " ";
+    longDate += dateNum;
+
+    if (stPrefix.includes(dateNum)) {
+        longDate += "st ";
+    } else if (ndPrefix.includes(dateNum)) {
+        longDate += "nd ";
+    } else if (rdPrefix.includes(dateNum)) {
+        longDate += "rd ";
+    } else{
+        longDate += "th ";
+    }
+
+    longDate += month + " " + year;
+
 
     displayTime();
 }
