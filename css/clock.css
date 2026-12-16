@@ -15,7 +15,7 @@
     right:20px;
 
     /*height: 16vh;*/
-    width: min(50vh, calc(100vw - 40px));
+    width: min(400px, calc(100vw - 30px));
     box-sizing: border-box;
 
     display: flex;

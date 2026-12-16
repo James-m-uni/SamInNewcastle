@@ -1,0 +1,14 @@
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/fonts/jetbrains-mono-latin-400-italic.ttf');
+}
+
+.menuContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 10%;
+
+
+}
