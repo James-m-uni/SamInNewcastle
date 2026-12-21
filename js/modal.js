@@ -8,12 +8,17 @@ const modalContent = welcomeModal.querySelector(".modalContent");
 /*sound fx*/
 const samEngineStartSound = document.getElementById("samEngineStart");
 
+if(sessionStorage.getItem("modalSeen")) {
+    quickHideModal();
+}
+
 function quickHideModal() {
     welcomeModal.style.display = "none";
 }
 
 close.addEventListener("click", function() {
     quickHideModal();
+    sessionStorage.setItem("modalSeen", "true");
 });
 /*if pressing esc on keyboard*/
 
@@ -21,6 +26,7 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") {
         quickHideModal();
     }
+    sessionStorage.setItem("modalSeen", "true");
 });
 
 viewOther.addEventListener("click", function() {
@@ -31,4 +37,5 @@ relax.addEventListener("click", function() {/*relax buttom*/
     samEngineStartSound.currentTime = 0;
     samEngineStartSound.play();
     welcomeModal.classList.add("fadeOut");
+    sessionStorage.setItem("modalSeen", "true");
 });

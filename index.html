@@ -10,12 +10,21 @@
     <meta charset="UTF-8">
     <title>Sam's Corner</title> <!Title of the tab>
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@latest/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@latest/examples/jsm/"
+            }
+        }
+    </script>
+
 </head>
 
 <audio id="samEngineStart" preload="auto">
     <source src="./ambience/sfx/samEngineStart.wav">
 </audio>
-
 
 <body>
 <div class="titleContainer">
@@ -34,6 +43,8 @@
         </div>
     </div>
 </div>
+
+<div id="threeContainer"></div>
 
 
 <div id="time"></div>
@@ -65,10 +76,11 @@
     <div class="dateContainer" id="dateContainer"></div>
 </div>
 
+</body>
 
 <script src="js/title.js"></script>
 <script src="js/modal.js"></script>
 <script src="js/clock.js"></script>
+<script type="module" src="js/3dEnv.js"></script>
 
-</body>
 </html>
