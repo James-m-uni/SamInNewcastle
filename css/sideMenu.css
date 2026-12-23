@@ -3,6 +3,14 @@
     src: url('/fonts/jetbrains-mono-latin-400-italic.ttf');
 }
 
+* {
+    box-sizing: border-box;
+}
+
+a:link {
+    margin-top: auto;
+    line-height: 0;
+}
 
 .menuContainer {
     height: calc(100vh - 80px);
@@ -12,6 +20,10 @@
     border-top-color: rgb(183, 107, 242);
     border-top-width: 2px;
     border-style: solid;
+
+    display: flex;
+    flex-direction: column;
+
 }
 
 body{
@@ -56,4 +68,11 @@ button:hover {
     background: #922fff;
     cursor: pointer;
     box-shadow: 0 0 12px rgba(146, 47, 255, 0.6);
+}
+
+.newcastleSkyline {
+    max-width: 100%;
+    position: relative;
+
+    /*margin-top: auto;*/
 }
