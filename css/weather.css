@@ -1,0 +1,9 @@
+.miniWeatherContainer {
+    display: flex;
+    flex-direction: column;
+
+    width: min(400px, calc(100vw - 30px));
+    height: 10vh;
+
+
+}
