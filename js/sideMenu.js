@@ -11,7 +11,7 @@ homeButton.addEventListener("click", () => {
 })
 
 mapButton.addEventListener("click", () => {
-    window.location = "/pages/map.html";
+    window.location = "../pages/3dSpotMap.html";
 })
 
 carCleaningButton.addEventListener("click", () => {

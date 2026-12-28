@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Map</title> <!Title of the tab>
+    <link rel="icon" type="image/x-icon" href="/img/ico/map.png">
+
+    <link rel="stylesheet" href="/css/sideMenu.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <script type="text/javascript" src="/js/config.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.23.1/dist/maplibre-gl.css">
+
+</head>
+
+
+<body>
+<div id="map" style="height: 100vh; width: calc(100vw - 15vw); position: fixed; z-index: -1; top: 0; right: 0;"></div>
+
+<div class="titleContainer" style="position: relative; z-index: 10;">
+    <h1 id="mainTitle">Hangout spots</h1>
+    <div class="titleTopRowContainer">
+        <div class="titleTopRowAccent"></div>
+        <div class="titleBackgroundTopPolygon"></div>
+        <div class="titleBackgroundTopPolygonFade"></div>
+    </div>
+
+    <div class="titleBackgroundBottomRowContainer">
+        <div class="titleBackgroundBottomMainPolygon"></div>
+
+        <div class="titleBackgroundBottomFlairPolygonBackground">
+            <div class="titleBackgroundBottomFlairPolygon"></div>
+        </div>
+    </div>
+</div>
+
+<div class="menuContainer">
+    <img src="/img/mascot.png" alt="Sam">
+
+    <div class="buttonContainer">
+        <button type="button" id="homeButton">Home</button>
+        <button type="button" id="mapButton">Map</button>
+        <button type="button" id="carCleaningSideButton">Car cleaning with Sam</button>
+        <button type="button" id="samsDriveButton">Sam's favorite drives</button>
+        <button type="button" id="samsPhotoAlbumButton">Sam's Photo Album</button>
+        <button type="button" id="aboutSamButton">About Sam</button>
+
+    </div>
+
+
+    <a href="https://newcastlegateshead.com">
+        <img class="newcastleSkyline" src="/img/newcastleSkylineReflection.png" alt="newcastleSkyline">
+    </a>
+</div>
+
+<script type="module">
+    import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.23.1/dist/maplibre-gl.mjs';
+
+    const map = new maplibregl.Map({
+        container: 'map', // container id
+        style: 'https://api.maptiler.com/maps/'+ MAP_ID + '/style.json?key=' + MAP_API_KEY, // style URL
+        center: [-1.608819, 54.968876], // starting position [lng, lat]
+        zoom: 14 // starting zoom
+    });
+</script>
+
+
+
+</body>
+
+
