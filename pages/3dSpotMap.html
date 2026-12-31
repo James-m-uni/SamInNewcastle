@@ -54,7 +54,7 @@
 </div>
 
 <script type="module">
-    import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.23.1/dist/maplibre-gl.mjs';
+    import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs';
 
     const map = new maplibregl.Map({
         container: 'map', // container id
@@ -62,6 +62,29 @@
         center: [-1.608819, 54.968876], // starting position [lng, lat]
         zoom: 14 // starting zoom
     });
+
+    //get pins
+    async function get3dMapPinData(type) {
+        const response = await fetch(`/../php/class/mapPins.php?type=${type}`);
+        return await response.json();
+    }
+
+    async function load3dSpotMapPins() {
+        let markers = [];
+
+        const threeDPins = await get3dMapPinData(0);
+
+        for (let i = 0; i < threeDPins.length; i++) {
+            let marker = new maplibregl.Marker()
+                .setLngLat([threeDPins[i].long, threeDPins[i].lat])
+                .addTo(map);
+        }
+    }
+
+    load3dSpotMapPins();
+
+
+
 </script>
 
 
