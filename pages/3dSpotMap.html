@@ -63,6 +63,9 @@
         zoom: 14 // starting zoom
     });
 
+    console.log(maplibregl.Marker);
+    console.log(maplibregl.Marker.prototype.setLngLat);
+
     //get pins
     async function get3dMapPinData(type) {
         const response = await fetch(`/../php/class/mapPins.php?type=${type}`);
@@ -78,6 +81,7 @@
             let marker = new maplibregl.Marker()
                 .setLngLat([threeDPins[i].long, threeDPins[i].lat])
                 .addTo(map);
+
         }
     }
 
